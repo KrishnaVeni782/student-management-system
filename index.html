@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Management System</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <div class="sidebar">
+    <div class="logo">
+      <span class="logo-icon">🎓</span>
+      <div>
+        <div class="logo-title">EduTrack</div>
+        <div class="logo-sub">Student Portal</div>
+      </div>
+    </div>
+    <nav>
+      <a href="#" class="nav-item active" onclick="showSection('dashboard')">📊 Dashboard</a>
+      <a href="#" class="nav-item" onclick="showSection('add')">➕ Add Student</a>
+      <a href="#" class="nav-item" onclick="showSection('list')">📋 All Students</a>
+      <a href="#" class="nav-item" onclick="showSection('search')">🔍 Search</a>
+    </nav>
+    <div class="sidebar-footer">SMS v1.0</div>
+  </div>
+
+  <div class="main">
+    <div class="topbar">
+      <div class="topbar-title" id="page-title">Dashboard</div>
+      <div class="topbar-right">
+        <span id="datetime"></span>
+      </div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="section active">
+      <div class="stats-grid">
+        <div class="stat-card" style="--accent:#f97316">
+          <div class="stat-icon">👨‍🎓</div>
+          <div class="stat-info">
+            <div class="stat-value" id="total-students">0</div>
+            <div class="stat-label">Total Students</div>
+          </div>
+        </div>
+        <div class="stat-card" style="--accent:#06b6d4">
+          <div class="stat-icon">📚</div>
+          <div class="stat-info">
+            <div class="stat-value" id="total-courses">0</div>
+            <div class="stat-label">Courses</div>
+          </div>
+        </div>
+        <div class="stat-card" style="--accent:#22c55e">
+          <div class="stat-icon">⭐</div>
+          <div class="stat-info">
+            <div class="stat-value" id="avg-grade">N/A</div>
+            <div class="stat-label">Avg Grade</div>
+          </div>
+        </div>
+        <div class="stat-card" style="--accent:#a855f7">
+          <div class="stat-icon">🏆</div>
+          <div class="stat-info">
+            <div class="stat-value" id="top-student">—</div>
+            <div class="stat-label">Top Student</div>
+          </div>
+        </div>
+      </div>
+      <div class="recent-section">
+        <h2>Recently Added Students</h2>
+        <table>
+          <thead><tr><th>Name</th><th>Course</th><th>Email</th><th>Grade</th></tr></thead>
+          <tbody id="recent-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ADD STUDENT -->
+    <section id="add" class="section">
+      <div class="form-card">
+        <h2>Add New Student</h2>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" id="fname" placeholder="e.g. Rahul" />
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" id="lname" placeholder="e.g. Sharma" />
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="email" placeholder="rahul@example.com" />
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="text" id="phone" placeholder="+91 9876543210" />
+          </div>
+          <div class="form-group">
+            <label>Course / Branch</label>
+            <select id="course">
+              <option value="">-- Select Course --</option>
+              <option>Computer Science</option>
+              <option>Electronics & Communication</option>
+              <option>Mechanical Engineering</option>
+              <option>Civil Engineering</option>
+              <option>Business Administration</option>
+              <option>Data Science</option>
+              <option>Artificial Intelligence</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Year / Semester</label>
+            <select id="year">
+              <option value="">-- Select Year --</option>
+              <option>1st Year</option>
+              <option>2nd Year</option>
+              <option>3rd Year</option>
+              <option>4th Year</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Grade / CGPA</label>
+            <input type="number" id="grade" min="0" max="10" step="0.1" placeholder="e.g. 8.5" />
+          </div>
+          <div class="form-group">
+            <label>Date of Birth</label>
+            <input type="date" id="dob" />
+          </div>
+        </div>
+        <button class="btn-primary" onclick="addStudent()">➕ Add Student</button>
+        <div id="form-msg"></div>
+      </div>
+    </section>
+
+    <!-- ALL STUDENTS -->
+    <section id="list" class="section">
+      <div class="section-header">
+        <h2>All Students</h2>
+        <button class="btn-outline" onclick="loadStudents()">🔄 Refresh</button>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th><th>Name</th><th>Email</th><th>Course</th><th>Year</th><th>Grade</th><th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="students-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SEARCH -->
+    <section id="search" class="section">
+      <div class="search-bar">
+        <input type="text" id="search-input" placeholder="Search by name, email or course..." />
+        <button class="btn-primary" onclick="searchStudents()">🔍 Search</button>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr><th>#</th><th>Name</th><th>Email</th><th>Course</th><th>Year</th><th>Grade</th></tr>
+          </thead>
+          <tbody id="search-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- EDIT MODAL -->
+  <div id="edit-modal" class="modal-overlay" style="display:none">
+    <div class="modal">
+      <h2>Edit Student</h2>
+      <input type="hidden" id="edit-id" />
+      <div class="form-grid">
+        <div class="form-group"><label>First Name</label><input type="text" id="edit-fname"/></div>
+        <div class="form-group"><label>Last Name</label><input type="text" id="edit-lname"/></div>
+        <div class="form-group"><label>Email</label><input type="email" id="edit-email"/></div>
+        <div class="form-group"><label>Phone</label><input type="text" id="edit-phone"/></div>
+        <div class="form-group"><label>Course</label>
+          <select id="edit-course">
+            <option>Computer Science</option>
+            <option>Electronics & Communication</option>
+            <option>Mechanical Engineering</option>
+            <option>Civil Engineering</option>
+            <option>Business Administration</option>
+            <option>Data Science</option>
+            <option>Artificial Intelligence</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Year</label>
+          <select id="edit-year">
+            <option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Grade</label><input type="number" id="edit-grade" min="0" max="10" step="0.1"/></div>
+      </div>
+      <div class="modal-btns">
+        <button class="btn-primary" onclick="updateStudent()">💾 Save Changes</button>
+        <button class="btn-outline" onclick="closeModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
