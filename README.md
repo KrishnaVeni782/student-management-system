@@ -2,6 +2,29 @@
 
 A full-stack web project using **HTML + CSS + JavaScript + Node.js + MySQL**
 
+## 📸 Screenshots
+
+### 📊 Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### ➕ Add Student
+![Add Student](screenshots/add_student.png)
+
+### 📋 All Students
+![All Students](screenshots/all_students.png)
+
+### ✏️ Edit Student
+![Edit Student](screenshots/edit_student_details.png)
+
+### 🔄 After Edit
+![After Edit](screenshots/after_edit_details_changes.png)
+
+### 🗑️ Delete Student
+![Delete Student](screenshots/delete_student_details.png)
+
+### 🔍 Search
+![Search](screenshots/search.png)
+
 ---
 
 ## 📁 Project Files
